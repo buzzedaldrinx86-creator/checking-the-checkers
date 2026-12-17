@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Checking the checkers: casebook</title>
+<style>
+:root{--bg:#fbfbfa;--fg:#1d1d1b;--mut:#6b6b66;--line:#e4e3df;--m:#2f7d4f;--c:#4a8fd0;--d:#b5523b;--u:#9a8a5a;--o:#a8a8a2}
+@media(prefers-color-scheme:dark){:root{--bg:#161615;--fg:#ececea;--mut:#9b9b95;--line:#2c2c2a}}
+body{margin:0;font:15px/1.5 system-ui,-apple-system,sans-serif;background:var(--bg);color:var(--fg)}
+main{max-width:1100px;margin:0 auto;padding:28px 20px}
+h1{font-size:24px;margin:0 0 4px} p.sub{color:var(--mut);margin:0 0 20px}
+.tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin-bottom:22px}
+.tile{border:1px solid var(--line);border-radius:10px;padding:12px}
+.tile b{display:block;font-size:26px} .tile span{color:var(--mut);font-size:13px}
+.bar{display:flex;height:14px;border-radius:7px;overflow:hidden;margin:6px 0 18px}
+.ctl{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:12px}
+select,input{font:inherit;padding:6px 8px;border:1px solid var(--line);border-radius:6px;background:var(--bg);color:var(--fg)}
+table{width:100%;border-collapse:collapse;font-size:14px} th,td{text-align:left;padding:7px 6px;border-bottom:1px solid var(--line);vertical-align:top}
+th{color:var(--mut);font-weight:500;cursor:pointer} a{color:inherit}
+.pill{display:inline-block;padding:1px 8px;border-radius:10px;font-size:12px;color:#fff;white-space:nowrap}
+.legend span{margin-right:14px;font-size:13px;color:var(--mut)} .legend i{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:5px}
+h2{font-size:17px;margin:18px 0 6px} ol.method{margin:0 0 12px;padding-left:20px;color:var(--fg)} ol.method li{margin-bottom:4px}
+footer{color:var(--mut);font-size:13px;margin-top:26px}
+</style></head><body><main>
+<h1>Checking the checkers</h1>
+<p class="sub">The bug reports one person filed against evaluation and research software with the help of AI models, and what happened to each. Public GitHub data; wrong, withdrawn and declined reports included.</p>
+<div class="tiles" id="tiles"></div>
+<div class="legend" id="legend"></div><div class="bar" id="bar"></div>
+<h2>How a finding is checked before it is filed</h2>
+<ol class="method">
+<li>One model family flags a possible bug and writes a claim file: exact commit, expected and observed behaviour, a command, and the output that shows the bug.</li>
+<li>A <b>different</b> family (or a person) reruns it from a fresh clone at that commit. The run is recorded, failures included.</li>
+<li>Sign-off needs that recorded run of that exact claim to show the bug. Then: duplicate search, a check that the behaviour is not intended and the code is still maintained.</li>
+<li>A person decides whether to file, and the report says how AI was used.</li>
+</ol>
+<p class="sub">Run it yourself: <code>pip install -e '.[test]' &amp;&amp; recheck demo</code>. Case studies are marked ★ below.</p>
+<div class="ctl"><select id="fm"><option value="">All failure types</option></select>
+<select id="fo"><option value="">All GitHub statuses</option></select>
+<input id="q" placeholder="Search titles or repositories" size="28"></div>
+<table><thead><tr><th data-k="repo">Repository</th><th data-k="title">Report</th><th data-k="mechanism">Failure type</th><th data-k="status">GitHub status</th><th data-k="disposition">What happened</th><th data-k="opened">Opened</th></tr></thead><tbody id="tb"></tbody></table>
+<footer>GitHub status is what GitHub shows, not a verdict on who was right. "Fixed" means a merged change is linked on GitHub or named in the closing comment; it does not mean the report alone caused it. Failure types were assigned by Claude from titles; five were corrected after a GPT review and the rest await another family's check. Data: <code>casebook/cases.csv</code>. Licence CC BY 4.0.</footer>
+</main>
+<script src="data.js"></script>
+<script>
+const esc=x=>String(x??"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const ST={"merged":["PR merged","var(--m)"],"closed-unmerged":["PR closed unmerged","var(--u)"],"closed-completed":["Issue closed as completed","var(--c)"],"closed-not-planned":["Closed as not planned","var(--d)"],"open":["Open","var(--o)"]};
+const rows=CASES;
+const n=k=>rows.filter(r=>r.status===k).length;
+const fixed=rows.filter(r=>r.kind==="issue"&&r.disposition.startsWith("fixed")).length;
+document.getElementById("tiles").innerHTML=[["Reports",rows.length],["Repositories",new Set(rows.map(r=>r.repo)).size],["Pull requests merged",n("merged")],["Issues closed after a merged fix",fixed],["Closed as not planned",n("closed-not-planned")],["Still open",n("open")]].map(([a,b])=>`<div class="tile"><b>${b}</b><span>${a}</span></div>`).join("");
+document.getElementById("bar").innerHTML=Object.keys(ST).map(k=>`<div title="${ST[k][0]}: ${n(k)}" style="flex:${n(k)};background:${ST[k][1]}"></div>`).join("");
+document.getElementById("legend").innerHTML=Object.keys(ST).map(k=>`<span><i style="background:${ST[k][1]}"></i>${ST[k][0]} ${n(k)}</span>`).join("");
+const fm=document.getElementById("fm"),fo=document.getElementById("fo"),q=document.getElementById("q");
+[...new Set(rows.map(r=>r.mechanism))].sort().forEach(m=>fm.add(new Option(m,m)));
+Object.keys(ST).forEach(k=>fo.add(new Option(ST[k][0],k)));
+const page=r=>"../casebook/cases/"+r.key.replace("/","__").replace("#","__")+".md";
+let sk="opened",sd=-1;
+function draw(){const t=q.value.toLowerCase();
+ const v=rows.filter(r=>(!fm.value||r.mechanism===fm.value)&&(!fo.value||r.status===fo.value)&&(!t||(r.title+r.repo).toLowerCase().includes(t)))
+ .sort((a,b)=>(a[sk]>b[sk]?1:-1)*sd);
+ document.getElementById("tb").innerHTML=v.map(r=>`<tr><td>${esc(r.repo)}</td><td><a href="${esc(r.url)}">#${r.number}</a> ${esc(r.title)} <a href="${esc(page(r))}" title="case page">${r.has_case_study?"★ case study":"page"}</a></td><td title="${esc(MECHANISMS[r.mechanism])}">${esc(r.mechanism)}</td><td><span class="pill" style="background:${ST[r.status][1]}">${ST[r.status][0]}</span></td><td>${esc(r.disposition)}</td><td>${r.opened.slice(0,10)}</td></tr>`).join("");}
+document.querySelectorAll("th").forEach(th=>th.onclick=()=>{sd=sk===th.dataset.k?-sd:1;sk=th.dataset.k;draw()});
+[fm,fo,q].forEach(e=>e.oninput=draw);draw();
+</script></body></html>

@@ -1,0 +1,464 @@
+# Hand annotations, one per in-scope report, keyed "owner/repo#number".
+# Out-of-scope reports (not research or evaluation software) are not listed and not published.
+# Per this project's rule, no model family's annotation stands alone: annotation_status says
+# whether another family has checked each one.
+_meta:
+  annotated_by: Claude (Opus 5.5) from titles; five labels corrected after a GPT (Codex) review on 17 Dec 2026. Dispositions checked against GitHub issue timelines and closing comments on 17 Dec 2026 and
+    rechecked by GPT (Codex).
+  mechanisms:
+    undefined-to-definite: An undefined or missing value (NaN, empty input, no reference) is silently turned into a definite score such as 0 or 1.
+    order-or-tie-dependence: The score changes when inputs are reordered or ties are broken differently, though it should not.
+    judge-output-misread: A judge model's reply is parsed wrongly, so the wrong verdict or score is recorded.
+    silent-drop-or-double-count: Rows, questions or models are dropped or counted twice without warning, changing aggregates.
+    statistics-error: A statistical quantity (power, interval, Bayes factor, correlation) is computed or reported wrongly.
+    rules-as-code: Encoded law or policy disagrees with the statute or official worksheet.
+    input-validation: Empty, malformed or out-of-range inputs are accepted and scored as if valid.
+    reproducibility-provenance: Results cannot be reproduced or attributed (random state, offline use, which model served a call).
+    other: Anything else.
+    definite-to-undefined: A valid definite value (such as 0.0) is turned into NaN or missing.
+    crash-or-abort: Valid but unusual input makes the scorer abort instead of returning a result.
+    judge-prompt-construction: The prompt sent to a judge model is built so the judge cannot see or tell apart what it is grading.
+  fields:
+    type: bug, feature-request or docs
+    group: an editorial grouping of reports about one underlying problem (an issue and the PR that fixes it, or a fix and its follow-up); counted once in 'report groups'. Not an independent count of unique
+      bugs.
+    disposition: what happened, from the GitHub timeline (who closed it and whether a linked change was merged)
+    annotation_status: who assigned the labels and whether another model family has checked them
+cases:
+  Arena-OSS/arena-hard-auto#105:
+    mechanism: silent-drop-or-double-count
+    scope: casebook
+    type: bug
+    disposition: open
+    annotation_status: single family (Claude), from title; not yet checked by another family
+  Arena-OSS/arena-hard-auto#106:
+    mechanism: judge-output-misread
+    scope: casebook
+    type: bug
+    disposition: open
+    annotation_status: single family (Claude), from title; not yet checked by another family
+  Arena-OSS/arena-hard-auto#107:
+    mechanism: crash-or-abort
+    scope: casebook
+    type: bug
+    disposition: open
+    annotation_status: corrected after outside-family (GPT) review
+  Arena-OSS/arena-hard-auto#108:
+    mechanism: silent-drop-or-double-count
+    scope: casebook
+    type: bug
+    disposition: open
+    annotation_status: single family (Claude), from title; not yet checked by another family
+  Arena-OSS/arena-hard-auto#109:
+    mechanism: silent-drop-or-double-count
+    scope: casebook
+    type: bug
+    disposition: open
+    annotation_status: single family (Claude), from title; not yet checked by another family
+  Blackwellboy/model-serving-minefield#223:
+    mechanism: other
+    scope: casebook
+    type: bug
+    disposition: open
+    annotation_status: single family (Claude), from title; not yet checked by another family
+  Blackwellboy/model-serving-minefield#224:
+    mechanism: other
+    scope: casebook
+    type: bug
+    disposition: open
+    annotation_status: single family (Claude), from title; not yet checked by another family
+  centerforaisafety/HarmBench#103:
+    mechanism: judge-output-misread
+    scope: casebook
+    type: bug
+    disposition: open
+    annotation_status: single family (Claude), from title; not yet checked by another family
+  Cinnamon/kotaemon#889:
+    mechanism: order-or-tie-dependence
+    scope: casebook
+    type: bug
+    disposition: open
+    annotation_status: single family (Claude), from title; not yet checked by another family
+  Cinnamon/kotaemon#890:
+    mechanism: silent-drop-or-double-count
+    scope: casebook
+    type: bug
+    disposition: open
+    annotation_status: single family (Claude), from title; not yet checked by another family
+  Cinnamon/kotaemon#891:
+    mechanism: reproducibility-provenance
+    scope: casebook
+    type: bug
+    disposition: open
+    annotation_status: single family (Claude), from title; not yet checked by another family
+  confident-ai/deepeval#3097:
+    mechanism: undefined-to-definite
+    scope: casebook
+    type: bug
+    disposition: open
+    annotation_status: single family (Claude), from title; not yet checked by another family
+  deepset-ai/haystack#13746:
+    mechanism: input-validation
+    scope: casebook
+    type: bug
+    disposition: merged by maintainer
+    annotation_status: single family (Claude), from title; not yet checked by another family
+  deepset-ai/haystack#13904:
+    mechanism: silent-drop-or-double-count
+    scope: casebook
+    type: bug
+    disposition: merged by maintainer, who extended the change
+    annotation_status: single family (Claude), from title; not yet checked by another family
+  EleutherAI/lm-evaluation-harness#4238:
+    mechanism: undefined-to-definite
+    scope: casebook
+    type: bug
+    disposition: open
+    annotation_status: single family (Claude), from title; not yet checked by another family
+  embeddings-benchmark/mteb#6153:
+    mechanism: undefined-to-definite
+    scope: casebook
+    type: bug
+    group: mteb-empty-query
+    disposition: 'fixed: closed when PR #6182 (this project''s) was merged'
+    annotation_status: single family (Claude), from title; not yet checked by another family
+  embeddings-benchmark/mteb#6154:
+    mechanism: undefined-to-definite
+    scope: casebook
+    type: bug
+    group: mteb-empty-query
+    disposition: 'closed unmerged by maintainer: issue to be discussed before a PR; replaced by #6182'
+    annotation_status: single family (Claude), from title; not yet checked by another family
+  embeddings-benchmark/mteb#6182:
+    mechanism: silent-drop-or-double-count
+    scope: casebook
+    type: bug
+    group: mteb-empty-query
+    disposition: merged by maintainer after a member's edits
+    annotation_status: single family (Claude), from title; not yet checked by another family
+  embeddings-benchmark/mteb#6308:
+    mechanism: definite-to-undefined
+    scope: casebook
+    type: bug
+    disposition: 'fixed: outside contributor PR #6325 merged and closed it'
+    annotation_status: corrected after outside-family (GPT) review
+  embeddings-benchmark/mteb#6350:
+    mechanism: order-or-tie-dependence
+    scope: casebook
+    type: bug
+    disposition: 'fixed: maintainer PR #6353 merged and closed it'
+    annotation_status: single family (Claude), from title; not yet checked by another family
+  embeddings-benchmark/mteb#6351:
+    mechanism: silent-drop-or-double-count
+    scope: casebook
+    type: bug
+    disposition: 'fixed: maintainer PR #6353 merged and closed it'
+    annotation_status: corrected after outside-family (GPT) review
+  EvolvingLMMs-Lab/lmms-eval#1899:
+    mechanism: statistics-error
+    scope: casebook
+    type: bug
+    disposition: open
+    annotation_status: single family (Claude), from title; not yet checked by another family
+  EvolvingLMMs-Lab/lmms-eval#1900:
+    mechanism: silent-drop-or-double-count
+    scope: casebook
+    type: bug
+    disposition: 'fixed: two separate defects, fixed by contributor PRs #1901 and #1902; collaborator closed it'
+    annotation_status: single family (Claude), from title; not yet checked by another family
+  fairlearn/fairlearn#1862:
+    mechanism: undefined-to-definite
+    scope: casebook
+    type: bug
+    disposition: open
+    annotation_status: single family (Claude), from title; not yet checked by another family
+  fairlearn/fairlearn#1863:
+    mechanism: undefined-to-definite
+    scope: casebook
+    type: bug
+    disposition: open
+    annotation_status: single family (Claude), from title; not yet checked by another family
+  huggingface/evaluate#801:
+    mechanism: undefined-to-definite
+    scope: casebook
+    type: bug
+    disposition: open
+    annotation_status: single family (Claude), from title; not yet checked by another family
+  huggingface/lighteval#1353:
+    mechanism: undefined-to-definite
+    scope: casebook
+    type: bug
+    disposition: open
+    annotation_status: single family (Claude), from title; not yet checked by another family
+  Lightning-AI/torchmetrics#3775:
+    mechanism: order-or-tie-dependence
+    scope: casebook
+    type: bug
+    disposition: open
+    annotation_status: single family (Claude), from title; not yet checked by another family
+  Lightning-AI/torchmetrics#3776:
+    mechanism: undefined-to-definite
+    scope: casebook
+    type: bug
+    disposition: open
+    annotation_status: single family (Claude), from title; not yet checked by another family
+  LiveBench/LiveBench#597:
+    mechanism: judge-output-misread
+    scope: casebook
+    type: bug
+    disposition: 'declined: code is in LiveBench v1, which is frozen (not planned)'
+    annotation_status: single family (Claude), from title; not yet checked by another family
+  open-compass/opencompass#2734:
+    mechanism: order-or-tie-dependence
+    scope: casebook
+    type: bug
+    group: oc-rouge-order
+    disposition: open
+    annotation_status: single family (Claude), from title; not yet checked by another family
+  open-compass/opencompass#2735:
+    mechanism: reproducibility-provenance
+    scope: casebook
+    type: bug
+    disposition: open
+    annotation_status: single family (Claude), from title; not yet checked by another family
+  open-compass/opencompass#2736:
+    mechanism: input-validation
+    scope: casebook
+    type: bug
+    disposition: open
+    annotation_status: single family (Claude), from title; not yet checked by another family
+  open-compass/opencompass#2737:
+    mechanism: reproducibility-provenance
+    scope: casebook
+    type: bug
+    disposition: open
+    annotation_status: single family (Claude), from title; not yet checked by another family
+  open-compass/opencompass#2809:
+    mechanism: order-or-tie-dependence
+    scope: casebook
+    type: bug
+    group: oc-rouge-order
+    disposition: open
+    annotation_status: single family (Claude), from title; not yet checked by another family
+  open-compass/opencompass#2826:
+    mechanism: statistics-error
+    scope: casebook
+    type: bug
+    disposition: open
+    annotation_status: single family (Claude), from title; not yet checked by another family
+  open-compass/opencompass#2832:
+    mechanism: order-or-tie-dependence
+    scope: casebook
+    type: bug
+    disposition: open
+    annotation_status: single family (Claude), from title; not yet checked by another family
+  PolicyEngine/policyengine-uk#2914:
+    mechanism: rules-as-code
+    scope: casebook
+    type: bug
+    disposition: open
+    annotation_status: single family (Claude), from title; not yet checked by another family
+  PolicyEngine/policyengine-us#10774:
+    mechanism: rules-as-code
+    scope: casebook
+    type: bug
+    group: pe-hawaii-student-loan
+    disposition: open
+    annotation_status: single family (Claude), from title; not yet checked by another family
+  PolicyEngine/policyengine-us#12014:
+    mechanism: rules-as-code
+    scope: casebook
+    type: bug
+    group: pe-aotc-1g-child
+    disposition: merged by maintainer
+    annotation_status: single family (Claude), from title; not yet checked by another family
+  PolicyEngine/policyengine-us#9700:
+    mechanism: rules-as-code
+    scope: casebook
+    type: bug
+    disposition: 'fixed: maintainer PR #10038 (merged 7 Nov 2026); the reporter rechecked on main and closed it, naming the PR'
+    annotation_status: single family (Claude), from title; not yet checked by another family
+  PolicyEngine/policyengine-us#9701:
+    mechanism: rules-as-code
+    scope: casebook
+    type: bug
+    disposition: 'fixed: maintainer PR #9943 (merged 12 Oct 2026); the reporter rechecked on main and closed it, naming the PR'
+    annotation_status: single family (Claude), from title; not yet checked by another family
+  PolicyEngine/policyengine-us#9702:
+    mechanism: rules-as-code
+    scope: casebook
+    type: bug
+    disposition: 'fixed: maintainer PR #10306 (merged 8 Nov 2026); the reporter rechecked on main and closed it, naming the PR'
+    annotation_status: single family (Claude), from title; not yet checked by another family
+  PolicyEngine/policyengine-us#9703:
+    mechanism: rules-as-code
+    scope: casebook
+    type: bug
+    disposition: 'fixed: maintainer PR #10306 (merged 8 Nov 2026); the reporter rechecked on main and closed it, naming the PR'
+    annotation_status: single family (Claude), from title; not yet checked by another family
+  PolicyEngine/policyengine-us#9704:
+    mechanism: rules-as-code
+    scope: casebook
+    type: bug
+    disposition: open
+    annotation_status: single family (Claude), from title; not yet checked by another family
+  PolicyEngine/policyengine-us#9705:
+    mechanism: rules-as-code
+    scope: casebook
+    type: bug
+    group: pe-aotc-1g-child
+    disposition: 'fixed: closed by maintainer when PR #12014 (this project''s) was merged'
+    annotation_status: single family (Claude), from title; not yet checked by another family
+  PolicyEngine/policyengine-us#9706:
+    mechanism: rules-as-code
+    scope: casebook
+    type: bug
+    disposition: 'fixed: maintainer PR #9833 (merged 6 Oct 2026); the reporter rechecked on main and closed it, naming the PR'
+    annotation_status: single family (Claude), from title; not yet checked by another family
+  PolicyEngine/policyengine-us#9707:
+    mechanism: rules-as-code
+    scope: casebook
+    type: bug
+    disposition: 'fixed: maintainer PR #10772 merged and closed it'
+    annotation_status: single family (Claude), from title; not yet checked by another family
+  PolicyEngine/policyengine-us#9708:
+    mechanism: rules-as-code
+    scope: casebook
+    type: bug
+    group: pe-hawaii-student-loan
+    disposition: open
+    annotation_status: single family (Claude), from title; not yet checked by another family
+  raphaelvallat/pingouin#586:
+    mechanism: statistics-error
+    scope: casebook
+    type: bug
+    disposition: open
+    annotation_status: single family (Claude), from title; not yet checked by another family
+  raphaelvallat/pingouin#587:
+    mechanism: statistics-error
+    scope: casebook
+    type: bug
+    disposition: open
+    annotation_status: single family (Claude), from title; not yet checked by another family
+  raphaelvallat/pingouin#588:
+    mechanism: statistics-error
+    scope: casebook
+    type: bug
+    disposition: open
+    annotation_status: single family (Claude), from title; not yet checked by another family
+  raphaelvallat/pingouin#589:
+    mechanism: statistics-error
+    scope: casebook
+    type: bug
+    disposition: open
+    annotation_status: single family (Claude), from title; not yet checked by another family
+  run-llama/llama_index#24223:
+    mechanism: input-validation
+    scope: casebook
+    type: bug
+    disposition: open
+    annotation_status: single family (Claude), from title; not yet checked by another family
+  run-llama/llama_index#24224:
+    mechanism: undefined-to-definite
+    scope: casebook
+    type: bug
+    disposition: open
+    annotation_status: single family (Claude), from title; not yet checked by another family
+  run-llama/llama_index#24274:
+    mechanism: input-validation
+    scope: casebook
+    type: bug
+    disposition: open
+    annotation_status: single family (Claude), from title; not yet checked by another family
+  run-llama/llama_index#24275:
+    mechanism: input-validation
+    scope: casebook
+    type: bug
+    disposition: open
+    annotation_status: single family (Claude), from title; not yet checked by another family
+  SheltonLiu-N/AutoDAN#27:
+    mechanism: judge-output-misread
+    scope: casebook
+    type: bug
+    disposition: open
+    annotation_status: single family (Claude), from title; not yet checked by another family
+  stanford-crfm/helm#4340:
+    mechanism: undefined-to-definite
+    scope: casebook
+    type: bug
+    group: helm-float-equiv
+    disposition: open
+    annotation_status: single family (Claude), from title; not yet checked by another family
+  stanford-crfm/helm#4356:
+    mechanism: undefined-to-definite
+    scope: casebook
+    type: docs
+    group: helm-float-equiv
+    disposition: open
+    annotation_status: single family (Claude), from title; not yet checked by another family
+  truera/trulens#2830:
+    mechanism: judge-prompt-construction
+    scope: casebook
+    type: bug
+    disposition: 'fixed: contributor PR #2835 merged by maintainer; then the reporter closed the issue'
+    annotation_status: corrected after outside-family (GPT) review
+  truera/trulens#2831:
+    mechanism: judge-output-misread
+    scope: casebook
+    type: bug
+    disposition: 'fixed: contributor PR #2833 merged by maintainer; then the reporter closed the issue'
+    annotation_status: single family (Claude), from title; not yet checked by another family
+  truera/trulens#2832:
+    mechanism: undefined-to-definite
+    scope: casebook
+    type: bug
+    disposition: 'fixed: contributor PR #2834 merged by maintainer; then the reporter closed the issue'
+    annotation_status: single family (Claude), from title; not yet checked by another family
+  truera/trulens#3201:
+    mechanism: undefined-to-definite
+    scope: casebook
+    type: bug
+    disposition: open
+    annotation_status: single family (Claude), from title; not yet checked by another family
+  truera/trulens#3202:
+    mechanism: silent-drop-or-double-count
+    scope: casebook
+    type: bug
+    disposition: open
+    annotation_status: single family (Claude), from title; not yet checked by another family
+  UKGovernmentBEIS/inspect_ai#5003:
+    mechanism: other
+    scope: casebook
+    type: bug
+    disposition: 'withdrawn in part: reporter posted a correction narrowing the claim; collaborator closed it as a narrowed duplicate of #4981 (not planned)'
+    annotation_status: corrected after outside-family (GPT) review
+  unit8co/darts#3452:
+    mechanism: undefined-to-definite
+    scope: casebook
+    type: bug
+    disposition: open
+    annotation_status: single family (Claude), from title; not yet checked by another family
+  unit8co/darts#3453:
+    mechanism: undefined-to-definite
+    scope: casebook
+    type: bug
+    disposition: open
+    annotation_status: single family (Claude), from title; not yet checked by another family
+  vibrantlabsai/ragas#2964:
+    mechanism: undefined-to-definite
+    scope: casebook
+    type: bug
+    disposition: open
+    annotation_status: single family (Claude), from title; not yet checked by another family
+  vibrantlabsai/ragas#3222:
+    mechanism: reproducibility-provenance
+    scope: casebook
+    type: feature-request
+    disposition: open
+    annotation_status: single family (Claude), from title; not yet checked by another family
+  VulcanLab/Memory-Rebirth-Attack#2:
+    mechanism: other
+    scope: casebook
+    type: bug
+    disposition: open
+    annotation_status: single family (Claude), from title; not yet checked by another family

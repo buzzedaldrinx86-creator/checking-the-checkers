@@ -1,0 +1,12 @@
+cff-version: 1.2.0
+message: "If you use this casebook or tool, please cite it."
+title: "Checking the checkers: a casebook and recheck kit for AI-found bugs in evaluation software"
+authors:
+  - family-names: Condon
+    given-names: Jared
+version: 0.21.0
+abstract: "Code (recheck/, scripts/, tests/, examples/) is Apache-2.0; the casebook, guide, skill and site are CC BY 4.0. See LICENSE-DATA.md."
+date-released: 2026-12-17
+license:
+  - Apache-2.0
+  - CC-BY-4.0

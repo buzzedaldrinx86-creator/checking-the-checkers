@@ -1,0 +1,25 @@
+# One suspected bug. Fill every field; `recheck validate` says what is missing.
+id: short-name-for-this-bug
+repo: owner/name            # GitHub repository, or a local git path
+commit: "0123abc"           # exact commit, QUOTED (YAML reads an all-digit hash as a number)
+summary: One sentence that says what goes wrong.
+expected: What correct behaviour would be.
+observed: What the software does instead.
+keywords: [words, for, duplicate, search]
+repro:
+  setup: ["pip install -e ."]           # run once in the fresh clone
+  run: python repro.py                   # the command that shows the bug
+  expect_stdout_contains: ["score 1.0"]  # the output that shows the bug (required)
+  # expect_stdout_regex: ["NDCG@10 = 1\\.0+"]
+  # expect_exit: 1                       # default 0; set it only if the bug is a failing exit
+  control_run: python repro.py --valid   # should NOT show the bug (required for sign-off)
+  control_expect_stdout_contains: ["score 0.5"]  # what the control prints when it runs correctly (required)
+  timeout_s: 600
+finder: {family: gemini, model: ""}      # which model family found it
+rechecker: {family: gpt, model: ""}      # must be a different family, or a person ("human")
+# Review fields: filled in after the run; changing them does not invalidate the run record.
+verdict: pending                         # the rechecker sets reproduced / not-reproduced / partly after reading the record
+reviewed_run: ""                         # the run id `recheck run` printed, for the record the rechecker read
+decision: pending                        # the person sets file or do-not-file
+decided_by: ""                           # that person's name, as listed in approvers.txt beside this file
+decided_run: ""                          # the run id that person read before deciding
