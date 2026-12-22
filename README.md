@@ -9,13 +9,13 @@ AI models now find bugs in research software. Some of what they find is real, so
 <!-- record:start -->
 | | |
 |---|---|
-| Public reports to research and evaluation software | **71** (63 issues, 8 pull requests) in 26 repositories (65 report groups) |
-| Pull requests merged | **4** of 8 |
-| Issues closed after a fix was merged (the fix is linked on GitHub or named in the closing comment) | **15** of 63 (8 closed by the reporter after someone else's fix was merged) |
+| Public reports to research and evaluation software | **72** (63 issues, 9 pull requests) in 26 repositories (66 report groups) |
+| Pull requests merged | **5** of 9 |
+| Issues closed after a fix was merged (the fix is linked on GitHub or named in the closing comment) | **16** of 63 (8 closed by the reporter after someone else's fix was merged) |
 | Closed as not planned | **2** |
-| Still open | **49** |
+| Still open | **48** |
 
-Report groups with a merged fix: **17** of 65. A group is an editorial grouping (an issue and the pull request that fixed it count once); it is not an independent count of unique bugs. A merged fix shows the problem was changed upstream, not that the report alone caused the change.
+Report groups with a merged fix: **18** of 66. A group is an editorial grouping (an issue and the pull request that fixed it count once); it is not an independent count of unique bugs. A merged fix shows the problem was changed upstream, not that the report alone caused the change.
 <!-- record:end -->
 
 Full tables by failure type and repository: [`casebook/STATS.md`](casebook/STATS.md). The table above is generated from [`casebook/raw/reports.json`](casebook/raw/reports.json) and [`casebook/annotations.yaml`](casebook/annotations.yaml); CI fails if they drift.

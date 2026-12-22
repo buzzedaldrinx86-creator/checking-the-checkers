@@ -263,7 +263,7 @@ cases:
     scope: casebook
     type: bug
     group: pe-hawaii-student-loan
-    disposition: open
+    disposition: merged by maintainer
     annotation_status: single family (Claude), from title; not yet checked by another family
   PolicyEngine/policyengine-us#12014:
     mechanism: rules-as-code
@@ -326,7 +326,7 @@ cases:
     scope: casebook
     type: bug
     group: pe-hawaii-student-loan
-    disposition: open
+    disposition: 'fixed: closed by maintainer when PR #10774 (this project''s) was merged'
     annotation_status: single family (Claude), from title; not yet checked by another family
   raphaelvallat/pingouin#586:
     mechanism: statistics-error
@@ -460,5 +460,12 @@ cases:
     mechanism: other
     scope: casebook
     type: bug
+    disposition: open
+    annotation_status: single family (Claude), from title; not yet checked by another family
+  PolicyEngine/policyengine-us#12699:
+    mechanism: rules-as-code
+    scope: casebook
+    type: bug
+    group: pe-hawaii-student-loan-2025
     disposition: open
     annotation_status: single family (Claude), from title; not yet checked by another family

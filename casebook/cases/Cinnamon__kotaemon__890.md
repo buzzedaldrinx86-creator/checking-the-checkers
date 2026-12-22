@@ -6,6 +6,7 @@
 - What happened: open
 - Failure type: `silent-drop-or-double-count`: Rows, questions or models are dropped or counted twice without warning, changing aggregates.
 - Labels: single family (Claude), from title; not yet checked by another family
+- First reply from someone else after 32.6 days (NONE)
 
 ## Case study
 

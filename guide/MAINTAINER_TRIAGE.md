@@ -2,7 +2,7 @@
 
 Licence: CC BY 4.0. This is a draft from one reporter's side. It will be revised with maintainers' comments before v1.
 
-AI tools make it cheap to produce bug reports. This guide draws on the 71 reports in `casebook/` and the six case studies. It is what the reporter learned about which reports were worth a maintainer's time.
+AI tools make it cheap to produce bug reports. This guide draws on the 72 reports in `casebook/` and the six case studies. It is what the reporter learned about which reports were worth a maintainer's time.
 
 ## Four things to ask for
 
@@ -13,7 +13,7 @@ AI tools make it cheap to produce bug reports. This guide draws on the 71 report
 
 ## Quick ways to sort them
 
-- **Behavioural claims are cheap to check.** Claims like "the score changes when I reorder the examples" or "an empty reference scores 0 instead of NaN" can be confirmed in a few lines. In this casebook, 23 of 71 reports are labelled `undefined-to-definite` or `order-or-tie-dependence` (see `casebook/STATS.md`).
+- **Behavioural claims are cheap to check.** Claims like "the score changes when I reorder the examples" or "an empty reference scores 0 instead of NaN" can be confirmed in a few lines. In this casebook, 23 of 72 reports are labelled `undefined-to-definite` or `order-or-tie-dependence` (see `casebook/STATS.md`).
 - **Ask what the fix should be before reviewing a pull request.** The reporter's guess at the right behaviour may not be yours. In [MTEB #6153](../casebook/cases/embeddings-benchmark__mteb__6153.md), the maintainer preferred an error to a new score, and the second pull request was merged.
 - **Ask how AI was used.** A good report says which tool found it, whether something independent reran it, and who decided to file it. That tells you how much checking happened before it reached you.
 

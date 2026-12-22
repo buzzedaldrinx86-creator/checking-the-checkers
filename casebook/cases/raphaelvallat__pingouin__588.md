@@ -6,6 +6,7 @@
 - What happened: open
 - Failure type: `statistics-error`: A statistical quantity (power, interval, Bayes factor, correlation) is computed or reported wrongly.
 - Labels: single family (Claude), from title; not yet checked by another family
+- First reply from someone else after 4.9 days (NONE)
 
 ## Case study
 

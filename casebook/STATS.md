@@ -1,33 +1,33 @@
 # Casebook statistics
 
-71 public reports (63 issues, 8 pull requests) in 26 repositories, in 65 report groups (editorial: an issue and the pull request that fixed it count once). Reports about tools outside research and evaluation software are not included.
+72 public reports (63 issues, 9 pull requests) in 26 repositories, in 66 report groups (editorial: an issue and the pull request that fixed it count once). Reports about tools outside research and evaluation software are not included.
 
 GitHub status is what GitHub shows. The disposition column says what happened next (who closed it, and which merged change, if any, fixed it); neither settles who was right.
 
 | GitHub status | count |
 |---|---|
-| Pull request merged | 4 |
+| Pull request merged | 5 |
 | Pull request closed without merging | 1 |
-| Issue closed as completed | 15 |
+| Issue closed as completed | 16 |
 | Issue closed as not planned | 2 |
 | Issue closed as a duplicate | 0 |
 | Issue closed, no reason given | 0 |
-| Still open | 49 |
+| Still open | 48 |
 
 ## What happened
 
-- Pull requests merged: 4 of 8.
-- Issues closed after a fix was merged (linked on GitHub or named in the closing comment): 15 of 63 (8 closed by the reporter after someone else's fix was merged).
+- Pull requests merged: 5 of 9.
+- Issues closed after a fix was merged (linked on GitHub or named in the closing comment): 16 of 63 (8 closed by the reporter after someone else's fix was merged).
 - Issues closed by the reporter with no merged fix found: 0.
-- Report groups with a merged fix: 17 of 65.
-- Median days from opening to closing, among the 22 closed reports: 7.2
+- Report groups with a merged fix: 18 of 66.
+- Median days from opening to closing, among the 24 closed reports: 8.45
 
 ## By failure type
 
 | failure type | total | merged | closed-unmerged | closed-completed | closed-not-planned | closed-duplicate | closed-no-reason | open |
 |---|---|---|---|---|---|---|---|---|
 | undefined-to-definite | 17 | 0 | 1 | 2 | 0 | 0 | 0 | 14 |
-| rules-as-code | 12 | 1 | 0 | 7 | 0 | 0 | 0 | 4 |
+| rules-as-code | 13 | 2 | 0 | 8 | 0 | 0 | 0 | 3 |
 | silent-drop-or-double-count | 9 | 2 | 0 | 2 | 0 | 0 | 0 | 5 |
 | order-or-tie-dependence | 6 | 0 | 0 | 1 | 0 | 0 | 0 | 5 |
 | statistics-error | 6 | 0 | 0 | 0 | 0 | 0 | 0 | 6 |
@@ -43,7 +43,7 @@ GitHub status is what GitHub shows. The disposition column says what happened ne
 
 | repository | total | merged | closed-unmerged | closed-completed | closed-not-planned | closed-duplicate | closed-no-reason | open |
 |---|---|---|---|---|---|---|---|---|
-| PolicyEngine/policyengine-us | 11 | 1 | 0 | 7 | 0 | 0 | 0 | 3 |
+| PolicyEngine/policyengine-us | 12 | 2 | 0 | 8 | 0 | 0 | 0 | 2 |
 | open-compass/opencompass | 7 | 0 | 0 | 0 | 0 | 0 | 0 | 7 |
 | embeddings-benchmark/mteb | 6 | 1 | 1 | 4 | 0 | 0 | 0 | 0 |
 | Arena-OSS/arena-hard-auto | 5 | 0 | 0 | 0 | 0 | 0 | 0 | 5 |
